@@ -10,6 +10,8 @@ import { CategoryEntity } from './categories/category.entity'
 import { ConfigModule } from '@nestjs/config';
 import { LoggerMiddleware } from './common/middlewares/logger.middleware';
 import { TimingMiddleware } from './common/middlewares/timing.middleware';
+import { UserEntity } from './users/user.entity';
+
 
 @Module({
   imports: [
@@ -20,7 +22,7 @@ import { TimingMiddleware } from './common/middlewares/timing.middleware';
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'database.sqlite',
-      entities: [ProductEntity, CategoryEntity],
+      entities: [ProductEntity, CategoryEntity, UserEntity],
       synchronize: true,
       extra: {
         foreign_keys: true,

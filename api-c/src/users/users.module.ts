@@ -4,14 +4,16 @@ import { JsonPlaceholderUsersGateway } from './gateways/jsonplaceholder-users.ga
 import { USERS_GATEWAY } from './gateways/users.gateway';
 import { UsersService } from './services/users.service';
 import { LocalUsersGateway } from './gateways/local-users.gateway';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { UserEntity } from './user.entity';
 
 @Global()
 @Module({
+  imports: [ TypeOrmModule.forFeature([UserEntity])],
   controllers: [UsersController],
   providers: [
     UsersService,
     { provide: USERS_GATEWAY, useFactory: () => {
-  console.log('USERS_SOURCE:', process.env.USERS_SOURCE); // 👈 temporal
   return process.env.USERS_SOURCE === 'local'
     ? new LocalUsersGateway()
     : new JsonPlaceholderUsersGateway();
