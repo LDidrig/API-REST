@@ -13,7 +13,7 @@ import { TimingMiddleware } from './common/middlewares/timing.middleware';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({ isGlobal: true, envFilePath: 'process.env' }),
+    ConfigModule.forRoot({ isGlobal: true, envFilePath: '.env' }),
     ProductsModule,
     UsersModule,
     CategoriesModule,
