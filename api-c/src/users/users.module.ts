@@ -1,0 +1,22 @@
+import { Global, Module } from '@nestjs/common';
+import { UsersController } from './controllers/users.controller';
+import { JsonPlaceholderUsersGateway } from './gateways/jsonplaceholder-users.gateway';
+import { USERS_GATEWAY } from './gateways/users.gateway';
+import { UsersService } from './services/users.service';
+import { LocalUsersGateway } from './gateways/local-users.gateway';
+
+@Global()
+@Module({
+  controllers: [UsersController],
+  providers: [
+    UsersService,
+    { provide: USERS_GATEWAY, useFactory: () => {
+  console.log('USERS_SOURCE:', process.env.USERS_SOURCE); // 👈 temporal
+  return process.env.USERS_SOURCE === 'local'
+    ? new LocalUsersGateway()
+    : new JsonPlaceholderUsersGateway();
+} },
+  ],
+  exports: [UsersService, USERS_GATEWAY],
+})
+export class UsersModule {}
