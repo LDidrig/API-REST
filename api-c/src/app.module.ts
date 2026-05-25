@@ -11,6 +11,7 @@ import { ConfigModule } from '@nestjs/config';
 import { LoggerMiddleware } from './common/middlewares/logger.middleware';
 import { TimingMiddleware } from './common/middlewares/timing.middleware';
 import { UserEntity } from './users/user.entity';
+import { AuthModule } from './auth/auth.module';
 
 
 @Module({
@@ -19,6 +20,7 @@ import { UserEntity } from './users/user.entity';
     ProductsModule,
     UsersModule,
     CategoriesModule,
+    AuthModule,
     TypeOrmModule.forRoot({
       type: 'sqlite',
       database: 'database.sqlite',

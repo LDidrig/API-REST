@@ -13,17 +13,19 @@ const jsonplaceholder_users_gateway_1 = require("./gateways/jsonplaceholder-user
 const users_gateway_1 = require("./gateways/users.gateway");
 const users_service_1 = require("./services/users.service");
 const local_users_gateway_1 = require("./gateways/local-users.gateway");
+const typeorm_1 = require("@nestjs/typeorm");
+const user_entity_1 = require("./user.entity");
 let UsersModule = class UsersModule {
 };
 exports.UsersModule = UsersModule;
 exports.UsersModule = UsersModule = __decorate([
     (0, common_1.Global)(),
     (0, common_1.Module)({
+        imports: [typeorm_1.TypeOrmModule.forFeature([user_entity_1.UserEntity])],
         controllers: [users_controller_1.UsersController],
         providers: [
             users_service_1.UsersService,
             { provide: users_gateway_1.USERS_GATEWAY, useFactory: () => {
-                    console.log('USERS_SOURCE:', process.env.USERS_SOURCE);
                     return process.env.USERS_SOURCE === 'local'
                         ? new local_users_gateway_1.LocalUsersGateway()
                         : new jsonplaceholder_users_gateway_1.JsonPlaceholderUsersGateway();
