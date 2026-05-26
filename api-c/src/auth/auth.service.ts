@@ -5,6 +5,7 @@ import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
 import { UserEntity } from '../users/user.entity';
 import { UserRole } from '../users/user-role.enum';
+import { JwtService } from '@nestjs/jwt';
 
 @Injectable()
 export class AuthService {
@@ -12,6 +13,7 @@ export class AuthService {
         @InjectRepository(UserEntity)
         private readonly usersRepo: Repository<UserEntity>,
         private readonly cfg: ConfigService,
+        private readonly jwtService: JwtService,
     ) {}
 
     async register(email: string, plainPassword: string) {
@@ -44,6 +46,11 @@ export class AuthService {
         const ok = await bcrypt.compare(plainPassword, user.passwordHash);
         if (!ok) throw new UnauthorizedException('Credenciales Invalidas');
 
-        return { id: user.id, email: user.email, role: user.role };
+        const access_token = this.jwtService.sign({
+            sub: user.id,
+            role: user.role,
+        });
+
+        return { access_token };
     }
 }
