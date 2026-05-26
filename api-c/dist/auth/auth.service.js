@@ -20,12 +20,15 @@ const config_1 = require("@nestjs/config");
 const bcrypt = require("bcrypt");
 const user_entity_1 = require("../users/user.entity");
 const user_role_enum_1 = require("../users/user-role.enum");
+const jwt_1 = require("@nestjs/jwt");
 let AuthService = class AuthService {
     usersRepo;
     cfg;
-    constructor(usersRepo, cfg) {
+    jwtService;
+    constructor(usersRepo, cfg, jwtService) {
         this.usersRepo = usersRepo;
         this.cfg = cfg;
+        this.jwtService = jwtService;
     }
     async register(email, plainPassword) {
         const rounds = Number(this.cfg.get('BCRYPT_COST') ?? '12');
@@ -51,7 +54,11 @@ let AuthService = class AuthService {
         const ok = await bcrypt.compare(plainPassword, user.passwordHash);
         if (!ok)
             throw new common_1.UnauthorizedException('Credenciales Invalidas');
-        return { id: user.id, email: user.email, role: user.role };
+        const access_token = this.jwtService.sign({
+            sub: user.id,
+            role: user.role,
+        });
+        return { access_token };
     }
 };
 exports.AuthService = AuthService;
@@ -59,6 +66,7 @@ exports.AuthService = AuthService = __decorate([
     (0, common_1.Injectable)(),
     __param(0, (0, typeorm_1.InjectRepository)(user_entity_1.UserEntity)),
     __metadata("design:paramtypes", [typeorm_2.Repository,
-        config_1.ConfigService])
+        config_1.ConfigService,
+        jwt_1.JwtService])
 ], AuthService);
 //# sourceMappingURL=auth.service.js.map

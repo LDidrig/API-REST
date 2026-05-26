@@ -14,8 +14,6 @@ export declare class AuthController {
         email: string;
         password: string;
     }): Promise<{
-        id: string;
-        email: string;
-        role: import("../users/user-role.enum").UserRole;
+        access_token: string;
     }>;
 }
